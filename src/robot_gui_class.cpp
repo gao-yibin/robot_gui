@@ -109,6 +109,10 @@ void CVUIROSInterface::run() {
                  info_msgs.data_field_07.c_str());
     cvui::printf(frame, 23, y_position += 20, 0.4, 0xffffff, "%s",
                  info_msgs.data_field_08.c_str());
+    cvui::printf(frame, 23, y_position += 20, 0.4, 0xffffff, "%s",
+                 info_msgs.data_field_09.c_str());
+    cvui::printf(frame, 23, y_position += 20, 0.4, 0xffffff, "%s",
+                 info_msgs.data_field_10.c_str());
 
     // Windows for /odom Topics **********************************************
     cvui::window(frame, 20, 240, 80, 40, "X");
