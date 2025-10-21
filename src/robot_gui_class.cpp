@@ -40,7 +40,7 @@ void CVUIROSInterface::odom_Callback(
 }
 
 void CVUIROSInterface::run() {
-  cv::Mat frame = cv::Mat(300, 500, CV_8UC3);
+  cv::Mat frame = cv::Mat(340, 500, CV_8UC3);
 
   cv::namedWindow(WINDOW_NAME);
   cvui::init(WINDOW_NAME);
@@ -51,48 +51,48 @@ void CVUIROSInterface::run() {
 
     // Bottons ***************************************************************
     // Show a button at position x = 100, y = 20
-    if (cvui::button(frame, 350, 200, 70, 30, "Forward")) {
+    if (cvui::button(frame, 350, 230, 70, 30, "Forward")) {
       // The button was clicked, update the Twist message
       twist_msg.linear.x = twist_msg.linear.x + linear_velocity_step;
       twist_pub_.publish(twist_msg);
     }
 
-    if (cvui::button(frame, 350, 230, 70, 30, "Stop")) {
+    if (cvui::button(frame, 350, 260, 70, 30, "Stop")) {
       twist_msg.linear.x = 0.0;
       twist_msg.angular.z = 0.0;
       twist_pub_.publish(twist_msg);
     }
 
-    if (cvui::button(frame, 280, 230, 70, 30, " Left ")) {
+    if (cvui::button(frame, 280, 260, 70, 30, " Left ")) {
       twist_msg.angular.z = twist_msg.angular.z + angular_velocity_step;
       twist_pub_.publish(twist_msg);
     }
 
-    if (cvui::button(frame, 420, 230, 70, 30, "Right")) {
+    if (cvui::button(frame, 420, 260, 70, 30, "Right")) {
       twist_msg.angular.z = twist_msg.angular.z - angular_velocity_step;
       twist_pub_.publish(twist_msg);
     }
 
-    if (cvui::button(frame, 350, 260, 70, 30, "Reverse")) {
+    if (cvui::button(frame, 350, 290, 70, 30, "Reverse")) {
       twist_msg.linear.x = twist_msg.linear.x - linear_velocity_step;
       twist_pub_.publish(twist_msg);
     }
 
     // Windoes for /cmd_vel topic ********************************************
-    cvui::window(frame, 20, 240, 120, 40, "Linear velocity:");
-    cvui::printf(frame, 23, 265, 0.4, 0xff0000, "%.02f m/sec",
+    cvui::window(frame, 20, 280, 120, 40, "Linear velocity:");
+    cvui::printf(frame, 23, 305, 0.4, 0xff0000, "%.02f m/sec",
                  twist_msg.linear.x);
 
     // Create window at (320 60) with size 120x40 (width x height) and title
-    cvui::window(frame, 140, 240, 120, 40, "Angular velocity:");
+    cvui::window(frame, 140, 280, 120, 40, "Angular velocity:");
     // Show the current velocity inside the window
-    cvui::printf(frame, 143, 265, 0.4, 0xff0000, "%.02f rad/sec",
+    cvui::printf(frame, 143, 305, 0.4, 0xff0000, "%.02f rad/sec",
                  twist_msg.angular.z);
 
     // Window for General Information ****************************************
     int y_position = 45;
 
-    cvui::window(frame, 20, 20, 240, 180, "General Information");
+    cvui::window(frame, 20, 20, 240, 220, "General Information");
     cvui::printf(frame, 23, y_position, 0.4, 0xffffff, "%s",
                  info_msgs.data_field_01.c_str());
     cvui::printf(frame, 23, y_position += 20, 0.4, 0xffffff, "%s",
@@ -111,17 +111,17 @@ void CVUIROSInterface::run() {
                  info_msgs.data_field_08.c_str());
 
     // Windows for /odom Topics **********************************************
-    cvui::window(frame, 20, 200, 80, 40, "X");
-    cvui::printf(frame, 25, 225, 0.4, 0xffffff, "%.02f",
+    cvui::window(frame, 20, 240, 80, 40, "X");
+    cvui::printf(frame, 25, 265, 0.4, 0xffffff, "%.02f",
                  odom_msgs.pose.pose.position.x);
 
-    cvui::window(frame, 100, 200, 80, 40, "Y");
-    cvui::printf(frame, 105, 225, 0.4, 0xffffff, "%.02f",
+    cvui::window(frame, 100, 240, 80, 40, "Y");
+    cvui::printf(frame, 105, 265, 0.4, 0xffffff, "%.02f",
                  odom_msgs.pose.pose.position.y);
 
-    cvui::window(frame, 180, 200, 80, 40, "Y");
-    cvui::printf(frame, 185, 225, 0.4, 0xffffff, "%.02f",
-                 odom_msgs.pose.pose.position.y);
+    cvui::window(frame, 180, 240, 80, 40, "Z");
+    cvui::printf(frame, 185, 265, 0.4, 0xffffff, "%.02f",
+                 odom_msgs.pose.pose.position.z);
 
     // Window for Distance Tracking Service **********************************
     cvui::window(frame, 280, 20, 210, 100, "Distance in m");
